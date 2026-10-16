@@ -31,8 +31,6 @@ void wwn_pty_ios_note_init_io(void) {}
 void wwn_zsh_soft_exit(int status)
 {
 	(void)status;
-	for (;;)
-		;
 }
 
 #endif

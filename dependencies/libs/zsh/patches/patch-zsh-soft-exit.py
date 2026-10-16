@@ -10,9 +10,9 @@ from __future__ import annotations
 from pathlib import Path
 
 DECL = (
-    "/* Wawona: soft-exit for in-process Apple mobile (libwwn-pty). */\n"
-    "extern void wwn_zsh_soft_exit(int status) "
-    "__attribute__((__noreturn__));\n"
+    "/* Wawona: soft-exit for in-process Apple mobile (libwwn-pty).\n"
+    " * Not noreturn: may return if SIGPIPE hit a non-shell thread. */\n"
+    "extern void wwn_zsh_soft_exit(int status);\n"
 )
 
 OLD = """\
