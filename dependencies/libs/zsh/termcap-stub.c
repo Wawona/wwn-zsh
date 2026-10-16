@@ -26,8 +26,10 @@ cap_seq(const char *name)
 		{ "cleol", "\033[K" },
 		{ "ed", "\033[J" },
 		{ "cd", "\033[J" },
-		{ "cl", "\033[H\033[2J" },
-		{ "clear", "\033[H\033[2J" },
+		/* Include ESC[3J so Ctrl+L / clear-screen also drops ScrollView history.
+		 * ESC[2J alone archives the viewport into wwn_term scrollback. */
+		{ "cl", "\033[H\033[2J\033[3J" },
+		{ "clear", "\033[H\033[2J\033[3J" },
 		{ "vi", "\033[?25h" },
 		{ "vs", "\033[?25h" },
 		{ "ve", "\033[?25h" },

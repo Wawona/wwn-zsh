@@ -288,18 +288,19 @@ def main() -> None:
     for marker in (
         "help wawona wasm",
         "help() { command help",
-        'echo "25"',
+        'echo "26"',
         "Wawona in-process:",
         "$WAWONA_ROOTFS/usr/bin",
         "sh zsh bash dash",
         "chmod 755",
         "Not a Mach-O. Do not source this file.",
         "\n      .\n",
+        r"\033[H\033[2J\033[3J",
     ):
         if marker not in rootfs:
             print(f"FAIL ios-rootfs.nix missing {marker!r}", file=sys.stderr)
             sys.exit(1)
-    print("OK ios-rootfs.nix help/bin-stub/PATH catalog (template v25)")
+    print("OK ios-rootfs.nix help/bin-stub/PATH catalog (template v26)")
 
     wawona_rootfs = WAWONA_ROOT / "dependencies/wawona/ios-rootfs.nix"
     if wawona_rootfs.is_file():
@@ -307,10 +308,11 @@ def main() -> None:
         for marker in (
             "help wawona wasm",
             "help() { command help",
-            'echo "25"',
+            'echo "26"',
             "sh zsh bash dash",
             "chmod 755",
             "Not a Mach-O. Do not source this file.",
+            r"\033[H\033[2J\033[3J",
         ):
             if marker not in wr:
                 print(f"FAIL Wawona ios-rootfs.nix missing {marker!r}",
