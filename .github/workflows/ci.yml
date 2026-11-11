@@ -45,7 +45,7 @@ jobs:
 
   eval:
     name: flake eval (instantiation)
-    runs-on: macos-15
+    runs-on: macos-27
     needs: patch-anchors
     steps:
       - uses: actions/checkout@v5
@@ -65,7 +65,7 @@ jobs:
 
   build-ios:
     name: build zsh (Apple mobile)
-    runs-on: macos-15
+    runs-on: macos-27
     needs: eval
     steps:
       - uses: actions/checkout@v5
@@ -81,7 +81,7 @@ jobs:
 
   build-android:
     name: build zsh (Android)
-    runs-on: macos-15
+    runs-on: macos-27
     needs: eval
     steps:
       - uses: actions/checkout@v5
